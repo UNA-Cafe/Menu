@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<title>UNA Café — Menú</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111}
+body{font-family:Arial,sans-serif}
+#viewer{width:100%;height:100%;border:0;background:#111}
+#bar{
+ position:fixed;left:50%;bottom:14px;transform:translateX(-50%);
+ display:flex;align-items:center;gap:8px;padding:7px 10px;
+ background:rgba(0,0,0,.78);border-radius:24px;
+ opacity:.18;transition:opacity .25s;z-index:10
+}
+#bar:hover,#bar:focus-within{opacity:1}
+button{
+ border:0;background:transparent;color:#fff;font-size:18px;
+ width:38px;height:32px;border-radius:16px;cursor:pointer
+}
+button:hover{background:rgba(255,255,255,.15)}
+#page{color:#fff;font-size:14px;min-width:65px;text-align:center}
+@media(max-width:600px){
+ #bar{bottom:8px;padding:5px 7px}
+ button{width:34px}
+}
+</style>
+</head>
+<body>
+<iframe id="viewer" title="Menú UNA Café"></iframe>
+
+<div id="bar" aria-label="Controles">
+  <button onclick="prev()" aria-label="Página anterior">‹</button>
+  <span id="page">Cargando…</span>
+  <button onclick="next()" aria-label="Página siguiente">›</button>
+  <button onclick="zoomOut()" aria-label="Alejar">−</button>
+  <button onclick="zoomIn()" aria-label="Acercar">+</button>
+  <button onclick="full()" aria-label="Pantalla completa">⛶</button>
+</div>
+
+<script>
+const pdf = "menu.pdf";
+const viewer = document.getElementById("viewer");
+viewer.src = pdf + "#toolbar=0&navpanes=0&scrollbar=1&view=FitH";
+
+let page = 1;
+let zoom = 100;
+function update(){ document.getElementById("page").textContent = "Página " + page; }
+function prev(){ if(page>1) page--; update(); viewer.src=pdf+"#page="+page+"&toolbar=0&navpanes=0&view=FitH"; }
+function next(){ page++; update(); viewer.src=pdf+"#page="+page+"&toolbar=0&navpanes=0&view=FitH"; }
+function zoomIn(){ zoom=Math.min(200,zoom+10); viewer.style.transform="scale("+zoom/100+")"; viewer.style.transformOrigin="center top"; }
+function zoomOut(){ zoom=Math.max(60,zoom-10); viewer.style.transform="scale("+zoom/100+")"; viewer.style.transformOrigin="center top"; }
+function full(){
+ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+}
+document.addEventListener("contextmenu",e=>e.preventDefault());
+update();
+</script>
+</body>
+</html>
